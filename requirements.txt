@@ -1,0 +1,7 @@
+numpy<2
+opencv-python
+tensorflow
+# Plate solver dependencies
+astropy>=5.0
+astroquery>=0.4.7
+scipy>=1.10

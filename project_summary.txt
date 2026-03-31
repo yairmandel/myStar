@@ -1,0 +1,49 @@
+PROJECT SUMMARY: STARNET STAR RECOGNITION SYSTEM
+===============================================
+
+GOAL
+----
+Develop a Python application to automatically recognize and mark stars in astronomical/sky images, robust to challenges like urban light pollution.
+
+CORE METHOD IMPLEMENTED
+-----------------------
+1. Deep Learning Method: StarNet
+   - **File**: `starnet_recognizer.py`
+   - **Technique**: U-Net style Convolutional Neural Network trained for astronomical images.
+   - **Model**: Custom implementation of StarNet V2 architecture.
+   - **Weights**: Requires external weights file (for example `weights_G_RGB.h5`).
+   - **Output**: marked stars in `outputs_starnet/`.
+
+ADVANCED FEATURES
+-----------------
+1. Optional Plate Solving
+   - **Logic**: The system can send detected centroids to the plate solver.
+   - **Benefit**: Adds astrometric solution and star labels when dependencies are installed.
+   - **Result**: labeled images in `outputs_labeled/`.
+
+FILE STRUCTURE
+--------------
+**Scripts:**
+- `main.py`: The entry point. Scans `inputs/`, runs StarNet recognition, and optionally plate solving.
+- `starnet_recognizer.py`: Implementation of StarNet wrapper and contour detection.
+- `starnet_model.py`: StarNet architecture utilities.
+- `download_starnet_weights.py`: Helper to download StarNet weights.
+
+**Folders:**
+- `inputs/`: Place your source images here.
+- `outputs_starnet/`: StarNet results.
+- `outputs_labeled/`: Plate-solved labeled outputs.
+
+SETUP & USAGE
+-------------
+1. **Dependencies**: `pip install -r requirements.txt`.
+2. **First Run**:
+   - Run `python download_starnet_weights.py`.
+3. **Execution**:
+   - Place images in `inputs/`.
+   - Run `python main.py`.
+   - Check `outputs_starnet/` (and `outputs_labeled/` if plate solving is enabled).
+
+TROUBLESHOOTING
+---------------
+- **Missing StarNet Images?** Ensure `weights_G_RGB.h5` exists in the project root. Use the download script.
